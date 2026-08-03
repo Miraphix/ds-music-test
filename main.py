@@ -285,16 +285,16 @@ def play_with_pygame(midi_path: Path, bpm: int) -> bool:
             delay = start + abs_tick / ticks_per_beat * 60.0 / cur_bpm - time.perf_counter()
             if delay > 0:
                 time.sleep(delay)
-            if msg.type == "note_on" and msg.velocity > 0:
-                out.note_on(msg.note, msg.velocity, msg.channel)
-            elif msg.type == "note_off" or (msg.type == "note_on" and msg.velocity == 0):
-                out.note_off(msg.note, 0, msg.channel)
-            elif msg.type == "program_change":
-                out.set_instrument(msg.program, msg.channel)
-            elif msg.type == "set_tempo":
-                cur_bpm = mido.tempo2bpm(msg.tempo)
-            elif msg.type == "control_change":
-                out.write_short(0xB0 | msg.channel, msg.control, msg.value)
+            if msg.type == "note_on" and msg.velocity > 0: # type: ignore
+                out.note_on(msg.note, msg.velocity, msg.channel) # type: ignore
+            elif msg.type == "note_off" or (msg.type == "note_on" and msg.velocity == 0): # type: ignore
+                out.note_off(msg.note, 0, msg.channel) # type: ignore
+            elif msg.type == "program_change": # type: ignore
+                out.set_instrument(msg.program, msg.channel) # type: ignore
+            elif msg.type == "set_tempo": # type: ignore
+                cur_bpm = mido.tempo2bpm(msg.tempo) # type: ignore
+            elif msg.type == "control_change": # type: ignore
+                out.write_short(0xB0 | msg.channel, msg.control, msg.value) # type: ignore
         time.sleep(0.4)  # 收尾余韵
     finally:
         out.close()
